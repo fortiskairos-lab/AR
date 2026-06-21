@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>AR Draw — World-Locked Sketching</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0b0d10" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="stylesheet" href="style.css" />
+
+<!-- Three.js is loaded by the user's phone browser at runtime, not by Claude's sandbox -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<!-- Catches loading/runtime errors and shows them on-screen instead of failing silently. -->
+<script>
+  function reportEarlyError(msg) {
+    window.addEventListener('DOMContentLoaded', function () {
+      var el = document.getElementById('status-msg');
+      if (el) el.textContent = msg;
+    });
+  }
+  if (location.protocol === 'file:') {
+    reportEarlyError('This page was opened directly from a file (file://). Browsers block module scripts and WebXR on file:// — serve it over http(s) instead. See README.md for quick options (Netlify Drop is fastest).');
+  }
+  window.addEventListener('error', function (e) {
+    var el = document.getElementById('status-msg');
+    if (el && !el.textContent) el.textContent = 'Script error: ' + (e.message || 'failed to load app.js') + (e.filename ? ' — ' + e.filename : '');
+  });
+</script>
+</head>
+<body>
+
+  <!-- Three.js canvas gets injected here -->
+  <div id="app"></div>
+
+  <!-- This entire div becomes the WebXR DOM Overlay once the AR session starts.
+       Taps on empty areas pass through as XR "select" draw events.
+       Taps on buttons/sliders are consumed by the DOM as normal UI clicks. -->
+  <div id="ui-overlay">
+
+    <div id="start-screen">
+      <div class="card">
+        <h1>AR Draw</h1>
+        <p>Sketch in the air with your finger. Every stroke stays exactly where you drew it
+           — walk closer, walk away, look around — the drawing won't move, resize, or warp.</p>
+        <button id="start-ar-btn" class="primary-btn">Enter AR</button>
+        <p id="status-msg" class="status"></p>
+      </div>
+    </div>
+
+    <div id="toolbar">
+      <div class="swatches">
+        <button class="swatch" data-color="#39ff88" style="background:#39ff88"></button>
+        <button class="swatch" data-color="#ff3b6e" style="background:#ff3b6e"></button>
+        <button class="swatch" data-color="#3ba4ff" style="background:#3ba4ff"></button>
+        <button class="swatch" data-color="#ffd23b" style="background:#ffd23b"></button>
+        <button class="swatch" data-color="#ffffff" style="background:#ffffff"></button>
+      </div>
+
+      <input id="brush-size" type="range" min="2" max="30" value="8" />
+
+      <div class="actions">
+        <button id="undo-btn" title="Undo last stroke">↺</button>
+        <button id="clear-btn" title="Clear all">✕</button>
+        <button id="exit-btn" title="Exit AR">Exit</button>
+      </div>
+    </div>
+
+    <div id="hint" class="hint"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

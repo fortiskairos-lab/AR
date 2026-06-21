@@ -1,0 +1,158 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #0b0d10;
+  color: #f2f4f6;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+#app canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The overlay becomes the WebXR dom-overlay root during an AR session.
+   pointer-events: none on the root lets bare taps fall through to the
+   XR session as draw input; interactive children opt back in. */
+#ui-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* ---------- Start screen ---------- */
+#start-screen {
+  pointer-events: auto;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #161a20 0%, #0b0d10 70%);
+}
+
+.card {
+  max-width: 360px;
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.card h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: #39ff88;
+}
+
+.card p {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #b7bec6;
+}
+
+.primary-btn {
+  pointer-events: auto;
+  background: #39ff88;
+  color: #0b0d10;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 36px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn:active { transform: scale(0.97); }
+
+.status {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #ff8a6e;
+  min-height: 18px;
+}
+
+/* ---------- In-session toolbar ---------- */
+#toolbar {
+  display: none;
+  pointer-events: auto;
+  margin: 0 auto 18px;
+  align-items: center;
+  gap: 14px;
+  background: rgba(15, 18, 22, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 22px;
+  padding: 10px 16px;
+  max-width: 94vw;
+}
+
+.swatches {
+  display: flex;
+  gap: 8px;
+}
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.35);
+  padding: 0;
+  cursor: pointer;
+}
+
+.swatch.selected {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.25);
+}
+
+#brush-size {
+  width: 90px;
+  accent-color: #39ff88;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  background: rgba(255,255,255,0.08);
+  color: #f2f4f6;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#exit-btn {
+  background: rgba(255, 60, 60, 0.18);
+  color: #ff7a7a;
+}
+
+/* ---------- Hint text ---------- */
+.hint {
+  pointer-events: none;
+  text-align: center;
+  font-size: 13px;
+  color: #c9cfd6;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  margin: 0 auto 8px;
+  min-height: 16px;
+}
